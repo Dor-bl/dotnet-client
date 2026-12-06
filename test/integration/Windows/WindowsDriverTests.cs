@@ -13,9 +13,7 @@
 //limitations under the License.
 
 using System;
-using System.Collections.Generic;
 using NUnit.Framework;
-using OpenQA.Selenium;
 using OpenQA.Selenium.Appium;
 using OpenQA.Selenium.Appium.Android;
 using OpenQA.Selenium.Appium.Windows;
@@ -24,38 +22,18 @@ namespace Appium.Net.Integration.Tests.Windows
 {
     public class WindowsDriverTests
     {
-        private class DummyCommandExecutor : ICommandExecutor
-        {
-            public Response Execute(Command command)
-            {
-                if (command.Name == DriverCommand.NewSession)
-                {
-                    return new Response("dummy-session-id", new Dictionary<string, object>(), WebDriverResult.Success);
-                }
-                return new Response("dummy-session-id", null, WebDriverResult.Success);
-            }
-
-            public System.Threading.Tasks.Task<Response> ExecuteAsync(Command command) =>
-                System.Threading.Tasks.Task.FromResult(Execute(command));
-
-            public bool TryAddCommand(string commandName, CommandInfo commandInfo) => true;
-
-            public void Dispose() { }
-        }
-
         private WindowsDriver _driver;
 
         [SetUp]
         public void SetUp()
         {
-            var options = new AppiumOptions();
-            _driver = new WindowsDriver(new DummyCommandExecutor(), options);
-        }
-
-        [TearDown]
-        public void TearDown()
-        {
-            _driver?.Dispose();
+            // The members under test throw before touching any driver state, so no session
+            // (and no constructor call) is needed to exercise them.
+#if NETFRAMEWORK
+            _driver = (WindowsDriver)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(WindowsDriver));
+#else
+            _driver = (WindowsDriver)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(WindowsDriver));
+#endif
         }
 
         [Test]
