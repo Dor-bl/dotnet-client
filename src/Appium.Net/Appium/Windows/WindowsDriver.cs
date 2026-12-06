@@ -161,7 +161,7 @@ namespace OpenQA.Selenium.Appium.Windows
         public override string Context
         {
             get => "NATIVE_APP";
-            set => throw new NotImplementedException();
+            set => throw new NotSupportedException();
         }
 
         public override ReadOnlyCollection<string> Contexts
@@ -178,9 +178,9 @@ namespace OpenQA.Selenium.Appium.Windows
         public new void HideKeyboard(string key) =>
             AppiumCommandExecutionHelper.HideKeyboard(this, key);
 
-        public void PressKeyCode(KeyEvent keyEvent) => throw new NotImplementedException();
+        public void PressKeyCode(KeyEvent keyEvent) => throw new NotSupportedException();
 
-        public void LongPressKeyCode(KeyEvent keyEvent) => throw new NotImplementedException();
+        public void LongPressKeyCode(KeyEvent keyEvent) => throw new NotSupportedException();
 
         public void PressKeyCode(int keyCode, int metastate = -1) =>
             AppiumCommandExecutionHelper.PressKeyCode(this, keyCode, metastate);
